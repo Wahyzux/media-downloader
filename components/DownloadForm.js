@@ -5,7 +5,7 @@ import styles from './DownloadForm.module.css';
 export default function DownloadForm({ onResult, onError }) {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
-  const [format, setFormat] = useState('video'); // video or audio
+  const [format, setFormat] = useState('video'); // video, audio, or image
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -46,7 +46,7 @@ export default function DownloadForm({ onResult, onError }) {
             type="url"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            placeholder="Paste URL here (YouTube, TikTok, Instagram...)"
+            placeholder="Paste URL here (YouTube, TikTok, Instagram, or image link...)"
             className={`input-field ${styles.urlInput}`}
             required
             disabled={loading}
@@ -77,6 +77,18 @@ export default function DownloadForm({ onResult, onError }) {
             />
             <span className={styles.radioCustom}></span>
             Audio
+          </label>
+          <label className={styles.radioLabel}>
+            <input 
+              type="radio" 
+              name="format" 
+              value="image" 
+              checked={format === 'image'} 
+              onChange={() => setFormat('image')}
+              disabled={loading}
+            />
+            <span className={styles.radioCustom}></span>
+            Image
           </label>
         </div>
 

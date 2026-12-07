@@ -49,7 +49,7 @@ export default function Home() {
           </div>
         )}
 
-        <ResultCard result={result} />
+        <ResultCard key={result?.url || 'empty'} result={result} />
         
         <SupportedPlatforms />
       </div>

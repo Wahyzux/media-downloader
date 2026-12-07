@@ -22,8 +22,9 @@
 
 .optionsGroup {
   display: flex;
-  gap: 2rem;
+  gap: 1.75rem;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .radioLabel {

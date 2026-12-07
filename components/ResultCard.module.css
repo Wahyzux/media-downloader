@@ -28,9 +28,25 @@
   position: relative;
 }
 
+.imagePreviewContainer {
+  flex-shrink: 0;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.4);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (min-width: 640px) {
   .thumbnailContainer {
     width: 240px;
+  }
+
+  .imagePreviewContainer {
+    width: 280px;
   }
 }
 
@@ -38,6 +54,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.imagePreview {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  display: block;
 }
 
 .thumbnailPlaceholder {
@@ -100,8 +125,21 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.typeBadge {
+  color: #93c5fd;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(59, 130, 246, 0.15);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
 .actions {
   margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
 }
 
 .downloadBtn {
@@ -110,6 +148,109 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.downloadAllBtn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.downloadAllBtn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.gallerySection {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.galleryLabel {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 0.75rem;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 0.75rem;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.galleryItem {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s ease;
+}
+
+.galleryItemActive {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.galleryThumbBtn {
+  position: relative;
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.galleryIndexBadge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #f8fafc;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.galleryThumb {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.galleryDownloadLink {
+  display: block;
+  text-align: center;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s ease;
+}
+
+.galleryDownloadLink:hover {
+  background: rgba(59, 130, 246, 0.25);
+  color: #ffffff;
 }
 
 @keyframes slideUp {
